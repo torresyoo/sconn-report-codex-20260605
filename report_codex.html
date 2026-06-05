@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>26년 공단기 0원 예비평가 영어 검수 결과</title>
+  <style>
+    :root {
+      --ink: #17212b;
+      --muted: #5c6875;
+      --line: #d9dee6;
+      --bg: #f5f7fa;
+      --paper: #ffffff;
+      --critical: #b42318;
+      --critical-bg: #fde8e6;
+      --high: #b54708;
+      --high-bg: #fff3df;
+      --improve: #175cd3;
+      --improve-bg: #e8f1ff;
+      --optional: #4e5ba6;
+      --optional-bg: #eef0ff;
+      --ok: #067647;
+      --ok-bg: #e8f7ef;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
+      line-height: 1.58;
+    }
+
+    a {
+      color: inherit;
+      text-underline-offset: 3px;
+    }
+
+    code {
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(23, 33, 43, 0.07);
+      color: #111827;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      font-size: 0.94em;
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 34px 0 56px;
+    }
+
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 14px 34px rgba(28, 39, 49, 0.08);
+    }
+
+    .hero {
+      padding: 30px;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 31px;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 20px;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+      margin-top: 24px;
+      align-items: stretch;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .metric {
+      min-height: 104px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+      background: #fbfcfd;
+    }
+
+    .metric strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 32px;
+      line-height: 1;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .metric.critical strong { color: var(--critical); }
+    .metric.high strong { color: var(--high); }
+    .metric.improve strong { color: var(--improve); }
+    .metric.optional strong { color: var(--optional); }
+
+    .target {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+      background: #fbfcfd;
+    }
+
+    .target ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .target li + li {
+      margin-top: 7px;
+    }
+
+    .section {
+      margin-top: 22px;
+      padding: 24px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 3px 9px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .tag.critical { color: var(--critical); background: var(--critical-bg); border-color: #fac5be; }
+    .tag.high { color: var(--high); background: var(--high-bg); border-color: #ffd7a1; }
+    .tag.improve { color: var(--improve); background: var(--improve-bg); border-color: #b8d6ff; }
+    .tag.optional { color: var(--optional); background: var(--optional-bg); border-color: #cbd2ff; }
+    .tag.ok { color: var(--ok); background: var(--ok-bg); border-color: #b7e5cd; }
+
+    .verdict-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .verdict {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 15px;
+      background: #fbfcfd;
+    }
+
+    .verdict p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .priority {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .step {
+      min-height: 140px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 15px;
+      background: #fbfcfd;
+    }
+
+    .step-num {
+      display: inline-grid;
+      width: 30px;
+      height: 30px;
+      margin-bottom: 10px;
+      place-items: center;
+      border-radius: 50%;
+      color: #fff;
+      font-weight: 900;
+    }
+
+    .step-num.critical { background: var(--critical); }
+    .step-num.high { background: var(--high); }
+    .step-num.improve { background: var(--improve); }
+    .step-num.optional { background: var(--optional); }
+
+    .step p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      min-width: 880px;
+      border-collapse: collapse;
+      background: #fff;
+      font-size: 14px;
+    }
+
+    th,
+    td {
+      border-bottom: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      padding: 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th:last-child,
+    td:last-child {
+      border-right: 0;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    th {
+      background: #f7f9fb;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .items {
+      display: grid;
+      gap: 14px;
+    }
+
+    .card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .card-head {
+      display: grid;
+      grid-template-columns: 112px 1fr auto;
+      gap: 16px;
+      align-items: center;
+      padding: 15px 16px;
+      border-bottom: 1px solid var(--line);
+      background: #fbfcfd;
+    }
+
+    .item-id {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .card-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      padding: 16px;
+    }
+
+    .box {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      background: #fff;
+    }
+
+    .box h4 {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 14px;
+      letter-spacing: 0;
+    }
+
+    .quote {
+      border-left: 4px solid var(--line);
+      border-radius: 0 6px 6px 0;
+      padding: 10px 12px;
+      background: #f7f9fb;
+    }
+
+    .quote + .quote {
+      margin-top: 10px;
+    }
+
+    .quote.fix {
+      border-left-color: var(--ok);
+      background: var(--ok-bg);
+    }
+
+    .quote span {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .meta div {
+      min-height: 64px;
+      border-radius: 7px;
+      padding: 10px;
+      background: #f7f9fb;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .meta strong {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--ink);
+      font-size: 13px;
+    }
+
+    .box p {
+      margin: 0 0 10px;
+      font-size: 14px;
+    }
+
+    .box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .check {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 10px;
+      align-items: start;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      background: #fbfcfd;
+    }
+
+    .square {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      border: 2px solid #8c98a8;
+      border-radius: 4px;
+      background: #fff;
+    }
+
+    .check strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .check span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 920px) {
+      .page {
+        width: min(100% - 28px, 1180px);
+      }
+
+      .hero-grid,
+      .summary,
+      .verdict-grid,
+      .priority,
+      .card-body,
+      .checklist {
+        grid-template-columns: 1fr;
+      }
+
+      .card-head {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .page {
+        width: 100%;
+        padding: 0;
+      }
+
+      .panel,
+      .card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero panel">
+      <p class="eyebrow">최종 검수 결과 · 편집자 확인용</p>
+      <h1>26년 공단기 0원 예비평가 영어 문제지/해설지 수정 판정 대시보드</h1>
+
+      <div class="hero-grid">
+        <div class="summary" aria-label="검수 요약">
+          <div class="metric critical">
+            <strong>2</strong>
+            <span>최우선 수정<br>편집 오류·철자 오탈자</span>
+          </div>
+          <div class="metric high">
+            <strong>5</strong>
+            <span>우선 수정<br>확정 띄어쓰기 오류</span>
+          </div>
+          <div class="metric improve">
+            <strong>3</strong>
+            <span>품질 개선<br>정답 영향 없음</span>
+          </div>
+          <div class="metric optional">
+            <strong>2</strong>
+            <span>선택 수정<br>스타일 통일 권장</span>
+          </div>
+        </div>
+
+        <aside class="target">
+          <h2>검수 대상</h2>
+          <ul>
+            <li>문제지 PDF: 6쪽, 문항 1~25</li>
+            <li>해설지 PDF: 6쪽, 정답·해설·해석·어휘</li>
+            <li>검수 범위: 오탈자, 문제 오류, 정답 및 해설 오류</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section panel" aria-labelledby="verdict">
+      <h2 id="verdict">종합 판정</h2>
+      <div class="verdict-grid">
+        <div class="verdict">
+          <span class="tag ok">정답 변경 없음</span>
+          <p>정답표와 개별 해설의 정답 표기가 일치합니다. 정답 번호를 바꿔야 할 문항은 확인되지 않았습니다.</p>
+        </div>
+        <div class="verdict">
+          <span class="tag ok">해설 논리 오류 없음</span>
+          <p>문항별 해설의 핵심 판단은 원문 지문 및 보기와 부합합니다.</p>
+        </div>
+        <div class="verdict">
+          <span class="tag critical">필수 반영 7건</span>
+          <p>최우선 수정 2건과 확정 띄어쓰기 오류 5건은 교재 편집 단계에서 반영을 권장합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section panel" aria-labelledby="priority">
+      <h2 id="priority">수정 우선순위</h2>
+      <div class="priority">
+        <article class="step">
+          <span class="step-num critical">1</span>
+          <h3>최우선 수정</h3>
+          <p>과목명 오기, 영단어 철자 오류처럼 독자가 즉시 인지할 수 있는 오류입니다.</p>
+        </article>
+        <article class="step">
+          <span class="step-num high">2</span>
+          <h3>우선 수정</h3>
+          <p>문장 의미에는 큰 영향이 없지만 교재 품질 기준상 반영해야 할 띄어쓰기 오류입니다.</p>
+        </article>
+        <article class="step">
+          <span class="step-num improve">3</span>
+          <h3>품질 개선</h3>
+          <p>정답에는 영향이 없으나 영어 지문의 자연성과 보기 품질을 높이는 항목입니다.</p>
+        </article>
+        <article class="step">
+          <span class="step-num optional">4</span>
+          <h3>선택 수정</h3>
+          <p>오류로 단정하기보다 문서 스타일 통일 차원에서 반영 여부를 판단할 항목입니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section panel" aria-labelledby="summary-table">
+      <h2 id="summary-table">수정 항목 전체 요약</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>문서/위치</th>
+              <th>현재 문구</th>
+              <th>수정안</th>
+              <th>판정 근거</th>
+              <th>정답 영향</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="tag critical">최우선</span></td>
+              <td>문제지 1~6쪽 상단 헤더</td>
+              <td><code>국어</code></td>
+              <td><code>영어</code></td>
+              <td>영어 문제지인데 전 페이지 과목명이 국어로 표기됨.</td>
+              <td>없음</td>
+            </tr>
+            <tr>
+              <td><span class="tag critical">최우선</span></td>
+              <td>해설지 2쪽, 9번 해설</td>
+              <td><code>are monitering</code></td>
+              <td><code>are monitoring</code></td>
+              <td><code>monitoring</code> 철자 오류.</td>
+              <td>없음</td>
+            </tr>
+            <tr>
+              <td><span class="tag high">우선</span></td>
+              <td>해설지 17번 해설</td>
+              <td><code>갖추어져야할 장비들</code></td>
+              <td><code>갖추어져야 할 장비들</code></td>
+              <td>관형사형 <code>할</code>이 뒤 명사 <code>장비들</code>을 수식.</td>
+              <td>없음</td>
+            </tr>
+            <tr>
+              <td><span class="tag high">우선</span></td>
+              <td>해설지 18번 해설</td>
+              <td><code>언급 되므로</code></td>
+              <td><code>언급되므로</code></td>
+              <td><code>언급되다</code>의 활용형이므로 붙여 씀.</td>
+              <td>없음</td>
+            </tr>
+            <tr>
+              <td><span class="tag high">우선</span></td>
+              <td>해설지 18번 해설</td>
+              <td><code>후반부 에서</code></td>
+              <td><code>후반부에서</code></td>
+              <td>체언과 조사 사이 불필요한 공백.</td>
+              <td>없음</td>
+            </tr>
+            <tr>
+              <td><span class="tag high">우선</span></td>
+              <td>해설지 18번 어휘</td>
+              <td><code>인식하 는 단어</code></td>
+              <td><code>인식하는 단어</code></td>
+              <td>어절 내부 불필요한 공백.</td>
+              <td>없음</td>
+            </tr>
+            <tr>
+              <td><span class="tag high">우선</span></td>
+              <td>해설지 24번 해석/해설</td>
+              <td><code>보장 할지도</code></td>
+              <td><code>보장할지도</code></td>
+              <td><code>보장하다</code>의 활용형에서 어간·어미가 분리됨.</td>
+              <td>없음</td>
+            </tr>
+            <tr>
+              <td><span class="tag improve">품질 개선</span></td>
+              <td>문제지 1쪽, 4번 지문</td>
+              <td><code>a problem to the society</code></td>
+              <td><code>a problem for society</code></td>
+              <td>일반적 의미의 <code>society</code>는 무관사가 자연스럽고 <code>problem for</code>가 안정적임.</td>
+              <td>없음</td>
+            </tr>
+            <tr>
+              <td><span class="tag improve">품질 개선</span></td>
+              <td>문제지 2쪽, 9번 지문</td>
+              <td><code>Watch out cattle drones!</code></td>
+              <td><code>Watch out for cattle drones!</code></td>
+              <td>경고 표현은 <code>watch out for + 대상</code> 구조가 자연스러움.</td>
+              <td>없음</td>
+            </tr>
+            <tr>
+              <td><span class="tag improve">품질 개선</span></td>
+              <td>문제지 6쪽, 25번 보기 ②</td>
+              <td><code>learn etiquettes</code></td>
+              <td><code>learn etiquette</code></td>
+              <td><code>etiquette</code>는 일반적으로 불가산 명사로 쓰임.</td>
+              <td>없음</td>
+            </tr>
+            <tr>
+              <td><span class="tag optional">선택</span></td>
+              <td>문제지 2쪽, 9번 지문</td>
+              <td><code>the EPA explain their actions</code></td>
+              <td><code>the EPA explain its actions</code></td>
+              <td>기관명을 단수로 처리하면 <code>its</code>가 더 명확함.</td>
+              <td>없음</td>
+            </tr>
+            <tr>
+              <td><span class="tag optional">선택</span></td>
+              <td>해설지 6쪽, 24번 해석</td>
+              <td><code>신뢰할만한가</code></td>
+              <td><code>신뢰할 만한가</code></td>
+              <td>원칙상 띄어 쓰는 편이 좋으나 붙여쓰기 허용 여지가 있어 스타일 통일 항목으로 분류.</td>
+              <td>없음</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section panel" aria-labelledby="detail">
+      <h2 id="detail">항목별 상세 근거</h2>
+      <div class="items">
+        <article class="card">
+          <header class="card-head">
+            <span class="item-id">ITEM 01</span>
+            <h3>문제지 상단 과목명 오기</h3>
+            <span class="tag critical">수용 권고: 필수</span>
+          </header>
+          <div class="card-body">
+            <div class="box">
+              <h4>원문/수정안</h4>
+              <div class="quote"><span>현재</span><code>국어</code> · 문제지 1~6쪽 상단 헤더</div>
+              <div class="quote fix"><span>수정</span><code>영어</code></div>
+              <div class="meta">
+                <div><strong>문서 위치</strong>문제지 전 페이지</div>
+                <div><strong>수정 성격</strong>편집 오류</div>
+              </div>
+            </div>
+            <div class="box">
+              <h4>판정 근거</h4>
+              <p>문제지 파일명, 본문, 문항 구성은 영어 과목입니다. 그러나 상단 과목 박스가 모든 페이지에서 <code>국어</code>로 표기되어 있습니다.</p>
+              <p><strong>반영 판단:</strong> 과목명 오류는 독자 신뢰도에 직접 영향을 주므로 필수 수정입니다.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <header class="card-head">
+            <span class="item-id">ITEM 02</span>
+            <h3>해설 9번 영단어 철자 오류</h3>
+            <span class="tag critical">수용 권고: 필수</span>
+          </header>
+          <div class="card-body">
+            <div class="box">
+              <h4>원문/수정안</h4>
+              <div class="quote"><span>현재</span><code>are monitering</code></div>
+              <div class="quote fix"><span>수정</span><code>are monitoring</code></div>
+              <div class="meta">
+                <div><strong>문서 위치</strong>해설지 2쪽, 문 9 [해설]</div>
+                <div><strong>수정 성격</strong>영어 철자 오탈자</div>
+              </div>
+            </div>
+            <div class="box">
+              <h4>판정 근거</h4>
+              <p><code>monitoring</code>의 철자가 잘못 표기되었습니다. 해설의 문법 판단 자체는 맞지만, 표기 오류는 교정이 필요합니다.</p>
+              <p><strong>반영 판단:</strong> 해설 신뢰도를 위해 필수 수정입니다.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <header class="card-head">
+            <span class="item-id">ITEM 03</span>
+            <h3>확정 띄어쓰기 오류 5건</h3>
+            <span class="tag high">수용 권고: 반영</span>
+          </header>
+          <div class="card-body">
+            <div class="box">
+              <h4>수정 대상</h4>
+              <div class="quote"><span>현재</span><code>갖추어져야할</code> / <code>언급 되므로</code> / <code>후반부 에서</code> / <code>인식하 는</code> / <code>보장 할지도</code></div>
+              <div class="quote fix"><span>수정</span><code>갖추어져야 할</code> / <code>언급되므로</code> / <code>후반부에서</code> / <code>인식하는</code> / <code>보장할지도</code></div>
+              <div class="meta">
+                <div><strong>문서 위치</strong>해설지 17번, 18번, 24번</div>
+                <div><strong>수정 성격</strong>한국어 띄어쓰기 및 어절 내부 공백</div>
+              </div>
+            </div>
+            <div class="box">
+              <h4>판정 근거</h4>
+              <p>조사 분리, 어절 내부 공백, 활용형 분리 등 교재 교정 단계에서 바로잡아야 할 확정 오류입니다.</p>
+              <p><strong>반영 판단:</strong> 정답에는 영향이 없지만 최종 인쇄 전 반영을 권장합니다.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <header class="card-head">
+            <span class="item-id">ITEM 04</span>
+            <h3>영어 지문 및 보기 표현 개선 3건</h3>
+            <span class="tag improve">수용 권고: 검토 후 반영</span>
+          </header>
+          <div class="card-body">
+            <div class="box">
+              <h4>수정 대상</h4>
+              <div class="quote"><span>현재</span><code>a problem to the society</code> / <code>Watch out cattle drones!</code> / <code>learn etiquettes</code></div>
+              <div class="quote fix"><span>권장</span><code>a problem for society</code> / <code>Watch out for cattle drones!</code> / <code>learn etiquette</code></div>
+              <div class="meta">
+                <div><strong>문서 위치</strong>문제지 4번, 9번, 25번</div>
+                <div><strong>수정 성격</strong>영어 자연성 및 보기 품질 개선</div>
+              </div>
+            </div>
+            <div class="box">
+              <h4>판정 근거</h4>
+              <p>세 항목 모두 정답에는 영향을 주지 않습니다. 다만 관사, 관용 표현, 불가산 명사 용법을 고려하면 권장 수정안이 더 자연스럽습니다.</p>
+              <p><strong>반영 판단:</strong> 문항의 출제 포인트를 유지하면서 품질 개선 차원에서 반영 가능합니다.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <header class="card-head">
+            <span class="item-id">ITEM 05</span>
+            <h3>선택 수정 2건</h3>
+            <span class="tag optional">수용 권고: 선택</span>
+          </header>
+          <div class="card-body">
+            <div class="box">
+              <h4>수정 대상</h4>
+              <div class="quote"><span>현재</span><code>the EPA explain their actions</code> / <code>신뢰할만한가</code></div>
+              <div class="quote fix"><span>선택</span><code>the EPA explain its actions</code> / <code>신뢰할 만한가</code></div>
+              <div class="meta">
+                <div><strong>문서 위치</strong>문제지 9번, 해설지 24번</div>
+                <div><strong>수정 성격</strong>문서 스타일 통일</div>
+              </div>
+            </div>
+            <div class="box">
+              <h4>판정 근거</h4>
+              <p><code>EPA</code>를 단수 기관명으로 처리하면 <code>its</code>가 더 명확합니다. <code>신뢰할 만한가</code>는 원칙상 띄어 쓰는 편이 좋지만, 붙여쓰기 허용 여지가 있어 선택 항목으로 분류했습니다.</p>
+              <p><strong>반영 판단:</strong> 시험 오류로 처리할 수준은 아니며, 편집 스타일 기준에 따라 선택 반영하면 됩니다.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section panel" aria-labelledby="checklist">
+      <h2 id="checklist">편집 반영 체크리스트</h2>
+      <div class="checklist">
+        <div class="check">
+          <span class="square"></span>
+          <div><strong>문제지 헤더 일괄 수정</strong><span>1~6쪽 상단 <code>국어</code>를 <code>영어</code>로 변경</span></div>
+        </div>
+        <div class="check">
+          <span class="square"></span>
+          <div><strong>해설 9번 철자 수정</strong><span><code>monitering</code>을 <code>monitoring</code>으로 변경</span></div>
+        </div>
+        <div class="check">
+          <span class="square"></span>
+          <div><strong>띄어쓰기 5건 반영</strong><span>17번, 18번, 24번 해설 영역 확인</span></div>
+        </div>
+        <div class="check">
+          <span class="square"></span>
+          <div><strong>영어 표현 개선 3건 검토</strong><span>4번 지문, 9번 지문, 25번 보기 ②</span></div>
+        </div>
+        <div class="check">
+          <span class="square"></span>
+          <div><strong>선택 수정 2건 스타일 판단</strong><span>기관명 대명사, <code>신뢰할 만한가</code> 띄어쓰기</span></div>
+        </div>
+        <div class="check">
+          <span class="square"></span>
+          <div><strong>수정 후 정답표 재확인</strong><span>권장 수정안 반영 후에도 정답 번호 변경 없음</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
